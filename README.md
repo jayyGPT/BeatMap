@@ -1,36 +1,21 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BeatMap
 
-## Getting Started
+Upload a WAV or MP3 to see classified kicks, snares, hats and toms on a playback timeline.
 
-First, run the development server:
+[Live demo](https://beat-map-seven.vercel.app/) · [Inference API source](https://huggingface.co/spaces/jayy02/BeatMap-api/tree/main)
 
-```bash
+## Run from a checkout
+
+Use Node.js 24 LTS.
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) and choose a WAV or MP3 under three minutes. Use a clip at least one second long so there is a full analysis window.
+The frontend uses the public Hugging Face API without a key. The first upload can take longer while the Space wakes up.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Run `npm run lint` and `npm run build` to check the production frontend. The build downloads the Geist fonts from Google Fonts.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The CNN training scripts and weights are in `TRAINING FILES/`. Running the web app uses the deployed weights.

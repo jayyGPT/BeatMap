@@ -20,7 +20,6 @@ export default function Home() {
   const [dragOver, setDragOver] = useState(false);
   const [result, setResult] = useState<AnalysisResult | null>(null);
   const [cleanedTimeline, setCleanedTimeline] = useState<TimelineHit[]>([]);
-  const [rawCount, setRawCount] = useState(0);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -84,7 +83,6 @@ export default function Home() {
       }
 
       const data: AnalysisResult = await res.json();
-      setRawCount(data.timeline.length);
 
       setCleanedTimeline(data.timeline);
       setResult(data);
@@ -128,7 +126,6 @@ export default function Home() {
     setFileSize("");
     setResult(null);
     setCleanedTimeline([]);
-    setRawCount(0);
     if (audioUrl) {
       URL.revokeObjectURL(audioUrl);
       setAudioUrl(null);
